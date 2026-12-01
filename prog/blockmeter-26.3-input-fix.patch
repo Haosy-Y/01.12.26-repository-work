@@ -1,0 +1,66 @@
+diff --git a/src/main/java/win/baruna/blockmeter/BlockMeterClient.java b/src/main/java/win/baruna/blockmeter/BlockMeterClient.java
+index b8b3793..d0eb8ef 100644
+--- a/src/main/java/win/baruna/blockmeter/BlockMeterClient.java
++++ b/src/main/java/win/baruna/blockmeter/BlockMeterClient.java
+@@ -29,7 +29,6 @@ import net.minecraft.world.item.ItemStack;
+ import net.minecraft.world.phys.BlockHitResult;
+ import net.minecraft.world.phys.HitResult;
+ import org.apache.commons.lang3.tuple.Pair;
+-import org.lwjgl.glfw.GLFW;
+ import win.baruna.blockmeter.gui.EditBoxGui;
+ import win.baruna.blockmeter.gui.OptionsGui;
+ import win.baruna.blockmeter.gui.SelectBoxGui;
+@@ -198,13 +197,13 @@ public class BlockMeterClient implements ClientModInitializer, InputUtils {
+     @Override
+     public void onInitializeClient() {
+         var category = KeyMapping.Category.register(Identifier.parse("category.blockmeter.key"));
+-        final KeyMapping keyBinding = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.blockmeter.assign", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_M, category));
+-        final KeyMapping keyBindingMenu = new KeyMapping("key.blockmeter.menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, category);
++        final KeyMapping keyBinding = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.blockmeter.assign", InputConstants.Type.KEYBOARD, InputConstants.KEY_M, category));
++        final KeyMapping keyBindingMenu = new KeyMapping("key.blockmeter.menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_LALT, category);
+         KeyMappingHelper.registerKeyMapping(keyBindingMenu);
+ 
+         final KeyMapping keyBindingMeasureWithItem = new KeyMapping("key.blockmeter.useItem", -1, category);
+         KeyMappingHelper.registerKeyMapping(keyBindingMeasureWithItem);
+-        final KeyMapping keyBindingMeasure = new KeyMapping("key.blockmeter.measure", InputConstants.Type.MOUSE, GLFW.GLFW_MOUSE_BUTTON_4, category);
++        final KeyMapping keyBindingMeasure = new KeyMapping("key.blockmeter.measure", InputConstants.Type.MOUSE, 4, category);
+         KeyMappingHelper.registerKeyMapping(keyBindingMeasure);
+ 
+         LevelRenderEvents.BEFORE_GIZMOS.register(this::renderOverlay);
+@@ -253,18 +252,11 @@ public class BlockMeterClient implements ClientModInitializer, InputUtils {
+             }
+ 
+             if (this.active) {
+-                var key = KeyMappingHelper.getBoundKeyOf(keyBindingMeasureWithItem);
+-                var pressed = false;
+-                if (key.getValue() == -1) {
+-                    pressed = GLFW.glfwGetMouseButton(Minecraft.getInstance().getWindow().handle(), 1) == 1;
+-                } else {
+-                    switch (key.getType()) {
+-                        case KEYSYM, SCANCODE ->
+-                                pressed = GLFW.glfwGetKey(Minecraft.getInstance().getWindow().handle(), key.getValue()) == 1;
+-                        case MOUSE ->
+-                                pressed = GLFW.glfwGetMouseButton(Minecraft.getInstance().getWindow().handle(), key.getValue()) == 1;
+-                    }
+-                }
++                // GLFW is gone in 26.3 (SDL3), so don't poll the window directly:
++                // use the key mapping state; if unbound, fall back to the "use" key (right click).
++                final boolean pressed = keyBindingMeasureWithItem.isUnbound()
++                        ? Minecraft.getInstance().options.keyUse.isDown()
++                        : keyBindingMeasureWithItem.isDown();
+                 if (pressed) {
+                     if (!measureWithItemDown.get()) {
+                         measureWithItemDown.set(true);
+diff --git a/src/main/java/win/baruna/blockmeter/InputUtils.java b/src/main/java/win/baruna/blockmeter/InputUtils.java
+index f78032f..56366e1 100644
+--- a/src/main/java/win/baruna/blockmeter/InputUtils.java
++++ b/src/main/java/win/baruna/blockmeter/InputUtils.java
+@@ -12,7 +12,7 @@ public interface InputUtils {
+     }
+ 
+     default boolean isKey(int key) {
+-        return InputConstants.isKeyDown(window(), key);
++        return InputConstants.isKeyDown(key);
+     }
+ 
+     default boolean isShift() {

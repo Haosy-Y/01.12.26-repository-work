@@ -1,0 +1,420 @@
+---- Minecraft Crash Report ----
+// Don't be sad, have a hug! <3
+
+Time: 2026-11-26 20:10:56
+Description: Unexpected error
+
+me.cortex.voxy.client.LoadException: Force crashing due to exception during on game join
+	at knot//net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.handler$gha000$voxy$handleDisconnectAsCrash(ClientCommonPacketListenerImpl.java:3018)
+	at knot//net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.onPacketError(ClientCommonPacketListenerImpl.java)
+	at knot//net.minecraft.network.PacketProcessor$ListenerAndPacket.handle(PacketProcessor.java:60)
+	at knot//net.minecraft.network.PacketProcessor.processQueuedPackets(PacketProcessor.java:38)
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1238)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java:967)
+	at knot//net.minecraft.client.main.Main.main(Main.java:292)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at org.prismlauncher.launcher.impl.StandardLauncher.launch(StandardLauncher.java:115)
+	at org.prismlauncher.EntryPoint.listen(EntryPoint.java:129)
+	at org.prismlauncher.EntryPoint.main(EntryPoint.java:70)
+Caused by: java.lang.RuntimeException: java.lang.reflect.InvocationTargetException
+	at knot//me.cortex.voxy.client.core.rendering.section.backend.AbstractSectionRenderer$Factory.lambda$create$0(AbstractSectionRenderer.java:44)
+	at knot//me.cortex.voxy.client.core.rendering.section.backend.AbstractSectionRenderer$Factory.create(AbstractSectionRenderer.java:25)
+	at knot//me.cortex.voxy.client.core.VoxyRenderSystem.<init>(VoxyRenderSystem.java:147)
+	at knot//net.minecraft.client.renderer.LevelRenderer.voxy$createEngineDirect(LevelRenderer.java:8905)
+	at knot//net.minecraft.client.renderer.LevelRenderer.voxy$createRenderer(LevelRenderer.java:8897)
+	at knot//net.minecraft.client.renderer.extract.LevelExtractor.handler$ggk001$voxy$reload(LevelExtractor.java:8753)
+	at knot//net.minecraft.client.renderer.extract.LevelExtractor.allChanged(LevelExtractor.java)
+	at knot//net.minecraft.client.renderer.extract.LevelExtractor.setLevel(LevelExtractor.java:537)
+	at knot//net.minecraft.client.Minecraft.updateLevelInEngines(Minecraft.java:2336)
+	at knot//net.minecraft.client.Minecraft.updateLevelInEngines(Minecraft.java:2326)
+	at knot//net.minecraft.client.Minecraft.setLevel(Minecraft.java:2183)
+	at knot//net.minecraft.client.multiplayer.ClientPacketListener.handleLogin(ClientPacketListener.java:550)
+	at knot//net.minecraft.network.protocol.game.ClientboundLoginPacket.handle(ClientboundLoginPacket.java:54)
+	at knot//net.minecraft.network.protocol.game.ClientboundLoginPacket.handle(ClientboundLoginPacket.java:17)
+	at knot//net.minecraft.network.PacketProcessor$ListenerAndPacket.handle(PacketProcessor.java:55)
+	... 10 more
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at knot//me.cortex.voxy.client.core.rendering.section.backend.AbstractSectionRenderer$Factory.lambda$create$0(AbstractSectionRenderer.java:42)
+	... 24 more
+Caused by: java.lang.RuntimeException: Shader compilation failed of type VERTEX, see log for details, dumped shader
+	at knot//me.cortex.voxy.client.core.gl.shader.Shader$Builder.createShader(Shader.java:228)
+	at knot//me.cortex.voxy.client.core.gl.shader.Shader$Builder.compileToProgram(Shader.java:164)
+	at knot//me.cortex.voxy.client.core.gl.shader.Shader$Builder.compile(Shader.java:184)
+	at knot//me.cortex.voxy.client.core.rendering.section.backend.AbstractSectionRenderer.tryCompilePatchedOrNormal(AbstractSectionRenderer.java:96)
+	at knot//me.cortex.voxy.client.core.rendering.section.backend.mdic.MDICSectionRenderer.<init>(MDICSectionRenderer.java:128)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 27 more
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Render thread
+Stacktrace:
+	at knot//net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.handler$gha000$voxy$handleDisconnectAsCrash(ClientCommonPacketListenerImpl.java:3018)
+	at knot//net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.onPacketError(ClientCommonPacketListenerImpl.java)
+	at knot//net.minecraft.network.PacketProcessor$ListenerAndPacket.handle(PacketProcessor.java:60)
+
+-- Uptime --
+Details:
+	JVM uptime: 65.889s
+	Wall uptime: 39.991s
+	High-res time: 36.800s
+	Client ticks: 253 ticks / 12.650s
+Stacktrace:
+	at knot//net.minecraft.client.Minecraft.fillReport(Minecraft.java:2540)
+	at knot//net.minecraft.client.Minecraft.emergencySaveAndCrash(Minecraft.java:1011)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java:991)
+	at knot//net.minecraft.client.main.Main.main(Main.java:292)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at org.prismlauncher.launcher.impl.StandardLauncher.launch(StandardLauncher.java:115)
+	at org.prismlauncher.EntryPoint.listen(EntryPoint.java:129)
+	at org.prismlauncher.EntryPoint.main(EntryPoint.java:70)
+
+-- Window --
+Details:
+	Error section: Pre render
+
+-- Affected level --
+Details:
+	All players: 0 total; 
+	Chunk stats: 361, 0
+	Level dimension: minecraft:overworld
+	Level time: 0 game time, 0 day time
+	Level spawn location: World: (8,64,8), Section: (at 8,0,8 in 0,4,0; chunk contains blocks 0,-64,0 to 15,319,15), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,-64,0 to 511,319,511)
+	Server brand: ~~ERROR~~ NullPointerException: Cannot read field "connection" because "this.minecraft.player" is null
+	Server type: Non-integrated multiplayer server
+	Tracked entity count: 0
+	Client weather: Raining: false, thundering: false
+
+-- Last reload --
+Details:
+	Reload number: 1
+	Reload reason: initial
+	Finished: Yes
+	Packs: vanilla, vanilla, advancements_fullscreen, advancements_search, appleskin, authme, autoclicker, axiom, betterblockentities, betterf3, chat_heads, chatpatches, chesttracker, clickthrough, clientsort, cloth-config, commandkeys, conditional-mixin, continuity, dynamiccrosshair, dynamiccrosshair-api, e4all, emi, emotecraft, entity_model_features, entity_texture_features, entityculling, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-language-kotlin, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, fadeless, fastquit, female_gender_mod, figura, flashback, fog, forgeconfigapiport, fzzy_config, gammautils, held-item-info, immediatelyfast, jackfredlib, jackfredlib-base, jackfredlib-colour, jackfredlib-extracommandsourcedata, jackfredlib-gps, jackfredlib-lying, jackfredlib-toasts, jade, lambdynlights, lambdynlights_api, languagereload, lattice, legacyfreecam, libbamboo, lighty, litematica, lithium, malilib, midnightlib, modernfix, modmenu, my_totem_doll, ok_zoomer, org_apache_commons_commons-math3, particle_core, patpat, placeholder-api, player_animation_library, pochatok, pride, puzzle, quick-pack, quickskin, reconfigure, reeses-sodium-options, resourcefulconfig, roughlyenoughitems, rprenames, scalablelux, scribble, searchables, shouldersurfing, shulkerboxtooltip, smoothskies, sodium, sodium-extra, solid-bar, sounds, spruceui, sspb, studiouskeybinds, symbol-chat, tapestry, tapestry_config, trender, voicechat, voxy, voxy-extra, voxyworldgenv3, whereisit, wrench_wrapper, wrench_wrapper_backend, xaerolib, xaeroworldmap, yet_another_config_lib_v3, black_icons, chesttracker:darkmode_texture, file/EvenBetterEnchants_v3_1.21.5+.zip, file/Icons Fix.zip, file/Icons v.1.14.zip, file/NewGlowingOres-§6[Border]§r.zip, file/SodiumTranslations.zip, file/Default-Dark-Mode-26.3-2026.9.0.zip
+
+-- Dynamic Lighting --
+Details:
+	Description: This section contains information related to dynamic lighting, this may not be related to your crash.
+	Mode: fancy
+	Dynamic Light Sources: 0
+	Spatial Hash Occupancy: 0 / 1024
+
+-- System Details --
+Details:
+	Minecraft Version: 26.3
+	Minecraft Version ID: 26.3
+	Operating System: Windows 10 (amd64) version 10.0
+	Java Version: 25.0.1, Microsoft
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode), Microsoft
+	Memory: 2030043136 bytes (1936 MiB) / 2648702976 bytes (2526 MiB) up to 8455716864 bytes (8064 MiB)
+	Memory (heap): init: 512MiB, used: 590MiB, committed: 2526MiB, max: 8064MiB
+	Memory (non-heap): init: 007MiB, used: 320MiB, committed: 331MiB, max: 000MiB
+	CPUs: 8
+	Processor Vendor: GenuineIntel
+	Processor Name: Intel(R) Core(TM) i7-4700HQ CPU @ 2.40GHz
+	Identifier: Intel64 Family 6 Model 60 Stepping 3
+	Microarchitecture: Haswell (Client)
+	Frequency (GHz): 2.39
+	Number of physical packages: 1
+	Number of physical CPUs: 4
+	Number of logical CPUs: 8
+	Graphics card #0 name: NVIDIA GeForce GTX 770M
+	Graphics card #0 vendor: NVIDIA
+	Graphics card #0 VRAM (MiB): 3072.00
+	Graphics card #0 deviceId: VideoController1
+	Graphics card #0 versionInfo: 23.21.13.8873
+	Memory slot #0 capacity (MiB): 4096.00
+	Memory slot #0 clockSpeed (GHz): 1.60
+	Memory slot #0 type: DDR3
+	Memory slot #1 capacity (MiB): 4096.00
+	Memory slot #1 clockSpeed (GHz): 1.60
+	Memory slot #1 type: DDR3
+	Memory slot #2 capacity (MiB): 4096.00
+	Memory slot #2 clockSpeed (GHz): 1.60
+	Memory slot #2 type: DDR3
+	Memory slot #3 capacity (MiB): 4096.00
+	Memory slot #3 clockSpeed (GHz): 1.60
+	Memory slot #3 type: DDR3
+	Virtual memory max (MiB): 27565.55
+	Virtual memory used (MiB): 14313.96
+	Swap memory total (MiB): 11264.00
+	Swap memory used (MiB): 697.47
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 13863.50, total: 113827.00
+	Space in storage for workdir (MiB): available: 98465.11, total: 381545.00
+	Operating System Version: Microsoft Windows 10 (Home) build 19045
+	Process Elevated: false
+	Process Loads: Uptime: 66s, user: 190s (288.45%), kernel: 7s (11.23%), total: 197s (299.68%)
+	Process Virtual Size (MiB): 2004.86
+	Process Resident Size (MiB): 1081.68
+	JVM Flags: 13 total; -XX:StackShadowPages=32 -XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics -XX:HeapDumpPath=MojangTricksIntelDriversForPerformance_javaw.exe_minecraft.exe.heapdump -Xms512m -Xmx8064m -XX:+UseCompactObjectHeaders -XX:+UseStringDeduplication -XX:+ParallelRefProcEnabled -XX:+AlwaysPreTouch -XX:+PerfDisableSharedMem -XX:+UseZGC -XX:-ZUncommit
+	Debug Flags: 0 total; 
+	Fabric Mods: 
+		advancements_fullscreen: Advancements Fullscreen 2.0.1
+		advancements_search: Advancements Search 1.3.1
+		appleskin: AppleSkin 3.0.10+mc26.3
+		architectury: Architectury 22.0.6
+		asynclogger: Async Logger 2.2.3+26.1.2-fabric
+		authme: Auth Me 9.3.0+26.3
+			commons-logging_commons-logging: commons-logging 1.3.6
+			org_apache_httpcomponents_httpclient: httpclient 4.5.14
+			org_apache_httpcomponents_httpcore: httpcore 4.4.16
+			resourcefulconfig: Resourcefulconfig 6.0.0
+		autoclicker: Auto Clicker 26.3.0.1
+		axiom: Axiom 6.1.5
+			com_moulberry_axiomclientapi-unobf: axiomclientapi-unobf 1.0.91
+			com_moulberry_mixinconstraints: mixinconstraints 1.0.9
+			lattice: Lattice 2.2.0
+		betterblockentities: BBE 1.3.9+mc26.3
+		betterf3: BetterF3 20.0.0
+		chat_heads: Chat Heads 1.3.2
+		chatpatches: Chat Patches 8.0.0
+		chesttracker: Chest Tracker (Unofficial port) 2.8.4+26.3
+			searchables: Searchables 1.0.2
+			whereisit: Where Is It (Unofficial port) 2.7.5.2+26.3
+				jackfredlib: JackFredLib 0.10.6+26.3
+					jackfredlib-base: JackFredLib: Base 1.4.1+26.3
+					jackfredlib-colour: JackFredLib: Colour 1.1.1+26.3
+					jackfredlib-extracommandsourcedata: JackFredLib: Extra Command Source Data 1.1.1+26.3
+					jackfredlib-gps: JackFredLib: GPS 1.0.7+26.3
+					jackfredlib-lying: JackFredLib: Lying 0.5.9+26.3
+					jackfredlib-toasts: JackFredLib: Toasts 1.1.1+26.3
+		clickthrough: ClickThrough Plus 3.6.5+26.3-pre-3
+			folk_sisby_kaleido-config: kaleido-config 0.3.3+1.3.2
+		clientsort: ClientSort 3.104.1
+		cloth-config: Cloth Config v26.3 26.3.159
+			cloth-basic-math: cloth-basic-math 0.6.1
+		commandkeys: CommandKeys 3.104.1+26.3
+		continuity: Continuity 3.0.1+26.3
+		dynamiccrosshair: Dynamic Crosshair 9.15
+			dynamiccrosshair-api: Dynamic Crosshair API 1.3.2
+			libbamboo: LibBamboo 2.52
+		e4all: e4all 2.3.0+modern
+		emi: EMI 2.0.0+26.3+fabric
+		emotecraft: Emotecraft 3.5.0-b.build.179
+			com_plasmoverse_concentus: concentus 1.0.0
+			org_redlance_emotecraftlibrary_game-sdk: game-sdk 2.4.0
+			org_redlance_platformtools_common: common 4.2.2
+			org_redlance_platformtools_referer: referer 4.2.2
+			translationfallbacks: Translation Fallbacks 1.2.0+mc.26.1-snapshot-10
+		entity_model_features: Entity Model Features 3.3.12
+		entity_texture_features: Entity Texture Features 7.2.7
+		entityculling: EntityCulling 1.12.1
+			transition: TRansition 1.0.28
+			trender: TRender 1.0.17
+		fabric-api: Fabric API 0.166.2+26.3
+			fabric-advancement-api-v1: Fabric Advancement API (v1) 1.0.1+38c7a2d55d
+			fabric-api-base: Fabric API Base 2.0.6+fcdff87f5d
+			fabric-api-lookup-api-v1: Fabric API Lookup API (v1) 2.0.24+3434d6d95d
+			fabric-biome-api-v1: Fabric Biome API (v1) 20.2.0+423307765d
+			fabric-block-api-v1: Fabric Block API (v1) 3.1.0+0ae6f9115d
+			fabric-block-getter-api-v2: Fabric BlockGetter API (v2) 2.0.9+3434d6d95d
+			fabric-command-api-v2: Fabric Command API (v2) 3.1.2+fcdff87f5d
+			fabric-content-registries-v0: Fabric Content Registries (v0) 15.0.7+74ed1ea55d
+			fabric-convention-tags-v2: Fabric Convention Tags (v2) 4.10.5+187b64905d
+			fabric-crash-report-info-v1: Fabric Crash Report Info (v1) 1.0.7+fcdff87f5d
+			fabric-creative-tab-api-v1: Fabric Creative Tab API (v1) 5.0.22+fcdff87f5d
+			fabric-data-attachment-api-v1: Fabric Data Attachment API (v1) 2.2.35+af2d4d095d
+			fabric-data-generation-api-v1: Fabric Data Generation API (v1) 27.4.3+187b64905d
+			fabric-debug-api-v1: Fabric Debug API (v1) 1.0.5+5af7744b5d
+			fabric-dimensions-v1: Fabric Dimensions API (v1) 5.1.20+5af7744b5d
+			fabric-entity-events-v1: Fabric Entity Events (v1) 6.0.4+3434d6d95d
+			fabric-events-interaction-v0: Fabric Events Interaction (v0) 5.3.10+b9b88df45d
+			fabric-game-rule-api-v1: Fabric Game Rule API (v1) 4.0.10+3434d6d95d
+			fabric-item-api-v1: Fabric Item API (v1) 14.8.1+8f511c9f5d
+			fabric-key-mapping-api-v1: Fabric Key Mapping API (v1) 2.0.8+3434d6d95d
+			fabric-lifecycle-events-v1: Fabric Lifecycle Events (v1) 4.1.9+ffef5f675d
+			fabric-loot-api-v3: Fabric Loot API (v3) 4.0.9+4068fd645d
+			fabric-menu-api-v1: Fabric Menu API (v1) 2.0.31+ed66f0a35d
+			fabric-message-api-v1: Fabric Message API (v1) 7.1.0+3e5b46335d
+			fabric-model-loading-api-v1: Fabric Model Loading API (v1) 8.1.1+54bb04825d
+			fabric-networking-api-v1: Fabric Networking API (v1) 6.4.1+c58129785d
+			fabric-object-builder-api-v1: Fabric Object Builder API (v1) 24.1.13+e2f63d3e5d
+			fabric-particles-v1: Fabric Particles (v1) 5.0.28+3434d6d95d
+			fabric-permission-api-v1: Fabric Permission API (v1) 1.0.8+fcdff87f5d
+			fabric-recipe-api-v1: Fabric Recipe API (v1) 10.0.12+b9b88df45d
+			fabric-registry-sync-v0: Fabric Registry Sync (v0) 8.0.5+1ca9f6365d
+			fabric-renderer-api-v1: Fabric Renderer API (v1) 17.0.19+79385d0b5d
+			fabric-renderer-indigo: Fabric Renderer - Indigo 9.1.27+b9d63e335d
+			fabric-rendering-fluids-v1: Fabric Rendering Fluids (v1) 6.0.6+3434d6d95d
+			fabric-rendering-v1: Fabric Rendering (v1) 27.3.1+28694c565d
+			fabric-resource-conditions-api-v1: Fabric Resource Conditions API (v1) 6.2.1+fd3b1d565d
+			fabric-resource-loader-v0: Fabric Resource Loader (v0) 3.3.27+4fc5413f5d
+			fabric-resource-loader-v1: Fabric Resource Loader (v1) 3.1.0+5af7744b5d
+			fabric-screen-api-v1: Fabric Screen API (v1) 5.2.4+48607d035d
+			fabric-serialization-api-v1: Fabric Serialization API (v1) 2.0.8+bb0d41e65d
+			fabric-sound-api-v1: Fabric Sound API (v1) 2.0.7+3434d6d95d
+			fabric-tag-api-v1: Fabric Tag API (v1) 2.1.11+fcdff87f5d
+			fabric-transfer-api-v1: Fabric Transfer API (v1) 8.0.27+c8357e785d
+			fabric-transitive-access-wideners-v1: Fabric Transitive Access Wideners (v1) 8.1.17+e2f63d3e5d
+		fabric-language-kotlin: Fabric Language Kotlin 1.14.2+kotlin.2.4.21
+			org_jetbrains_kotlin_kotlin-reflect: kotlin-reflect 2.4.21
+			org_jetbrains_kotlin_kotlin-stdlib: kotlin-stdlib 2.4.21
+			org_jetbrains_kotlin_kotlin-stdlib-jdk7: kotlin-stdlib-jdk7 2.4.21
+			org_jetbrains_kotlin_kotlin-stdlib-jdk8: kotlin-stdlib-jdk8 2.4.21
+			org_jetbrains_kotlinx_atomicfu-jvm: atomicfu-jvm 0.33.0
+			org_jetbrains_kotlinx_kotlinx-coroutines-core-jvm: kotlinx-coroutines-core-jvm 1.11.0
+			org_jetbrains_kotlinx_kotlinx-coroutines-jdk8: kotlinx-coroutines-jdk8 1.11.0
+			org_jetbrains_kotlinx_kotlinx-datetime-jvm: kotlinx-datetime-jvm 0.8.0
+			org_jetbrains_kotlinx_kotlinx-io-bytestring-jvm: kotlinx-io-bytestring-jvm 0.9.1
+			org_jetbrains_kotlinx_kotlinx-io-core-jvm: kotlinx-io-core-jvm 0.9.1
+			org_jetbrains_kotlinx_kotlinx-serialization-cbor-jvm: kotlinx-serialization-cbor-jvm 1.11.0
+			org_jetbrains_kotlinx_kotlinx-serialization-core-jvm: kotlinx-serialization-core-jvm 1.11.0
+			org_jetbrains_kotlinx_kotlinx-serialization-json-jvm: kotlinx-serialization-json-jvm 1.11.0
+		fabricloader: Fabric Loader 0.20.1
+			mixinextras: MixinExtras 0.5.5
+		fadeless: Fadeless 2.0.9-26.3
+			midnightlib: MidnightLib 1.9.3
+		fastquit: FastQuit 3.1.5+mc26.2
+		fastserverpings: FastServerPings 1.1.5+26.4
+		female_gender_mod: Female Gender Mod 5.0.0
+		ferritecore: FerriteCore 9.0.0
+		figura: NoFigura 0.1.6.13+26.3-2139b1b6
+			com_github_figuramc_luaj_luaj-core: luaj-core 3.0.8-figura
+			com_github_figuramc_luaj_luaj-jse: luaj-jse 3.0.8-figura
+			com_neovisionaries_nv-websocket-client: nv-websocket-client 2.14
+		flashback: Flashback 0.43.6
+			mixinsquared: MixinSquared 0.3.7-beta.1
+			org_apache_commons_commons-math3: commons-math3 3.6.1
+		fog: Fog 1.12.1+26.3
+		forgeconfigapiport: Forge Config API Port 26.3.1
+			com_electronwill_night-config_core: core 3.8.4
+			com_electronwill_night-config_toml: toml 3.8.4
+		fzzy_config: Fzzy Config 0.7.7+fix3+26.3
+			blue_endless_jankson: jankson 1.2.3
+			fabric-permissions-api-v0: fabric-permissions-api 0.7.0
+			net_peanuuutz_tomlkt_tomlkt-jvm: tomlkt-jvm 0.3.7
+		gammautils: Gamma Utils 3.2.2
+		held-item-info: Held Item Info 1.9.3
+		immediatelyfast: ImmediatelyFast 1.17.1+26.3
+		jade: Jade 26.3.5+fabric
+		java: OpenJDK 64-Bit Server VM 25
+		lambdynlights: LambDynamicLights 4.13.0+26.3
+			lambdynlights_api: LambDynamicLights (API) 4.13.0+26.3
+			pride: Pride Lib 1.8.0+26.3
+			spruceui: SpruceUI 12.0.0+26.3
+			yumi_mc_core: Yumi Minecraft Libraries: Foundation 1.1.3+26.2
+				yumi_commons_collections: Yumi Commons: Collections 2.0.0
+				yumi_commons_core: Yumi Commons: Core 2.0.0
+				yumi_commons_event: Yumi Commons: Event 2.0.0
+		languagereload: Language Reload 1.7.8+26.3
+		legacyfreecam: LegacyFreecam 2.0.0
+		lighty: Lighty 4.0.1
+		litematica: Litematica 0.29.1
+			conditional-mixin: conditional mixin 0.6.4
+		lithium: Lithium 0.26.4+mc26.3
+		malilib: MaLiLib 0.30.2
+		map-in-slot: Map in Slot 3.5.0
+		minecraft: Minecraft 26.3
+		modernfix: ModernFix 5.27.20-build.2
+		modmenu: Mod Menu 21.0.1
+		mousetweaks: Mouse Tweaks 2.31
+		mru: MRU 1.0.45+26.3
+		my_totem_doll: My Totem Doll 2.7.1+26.3+fabric
+		no-resource-pack-warnings: No Resource Pack Warnings 1.5.0
+		ok_zoomer: Ok Zoomer 19.0.0-beta.3
+			wrench_wrapper: Wrench Wrapper 0.9.3
+			wrench_wrapper_backend: Wrench Wrapper (Backend) 0.9.3
+		particle_core: Particle Core 0.3.3+fix1+26.2
+		patpat: PatPat 1.3.2+26.3+fabric
+		placeholder-api: Placeholder API 3.2.0+26.3
+		player_animation_library: Player Animation Library 1.2.9+mc.26.3
+			org_redlance_common-utils_services: services 1.4.2
+			org_redlance_mochafloats_lexer: lexer 6.2.0
+			org_redlance_mochafloats_parser: parser 6.2.0
+			org_redlance_mochafloats_runtime: runtime 6.2.0
+		pochatok: Pochatok 3.0.1-26.3-fabric
+		puzzle: Puzzle 2.3.1
+		quick-pack: quick-pack 1.5.2
+		quickskin: Quick Skin 5.0.0
+		reeses-sodium-options: Reese's Sodium Options 2.2.5+mc26.3
+		roughlyenoughitems: Roughly Enough Items 26.3.824
+		rprenames: RP Renames 0.13.1+26.3
+		scalablelux: ScalableLux 0.3.0-alpha.0.6+26.3
+		scribble: Scribble 2.1.0
+			tapestry: Tapestry 1.1.3
+			tapestry_config: Tapestry Config 1.1.3
+		shouldersurfing: Shoulder Surfing Reloaded 5.3.1
+		shulkerboxtooltip: Shulker Box Tooltip 5.4.3+26.3
+		smoothskies: Smooth Skies 2.12.2
+		sodium: Sodium 0.9.2+mc26.3
+		sodium-extra: Sodium Extra 0.9.5+mc26.3
+			me_flashyreese_mods_greenlight-api: greenlight-api 0.1.0+mc26.3
+		solid-bar: Solid Bar 0.1.3+26.3
+			org_meteordev_starscript: starscript 0.2.5
+		sounds: Sounds 2.6.0
+		sspb: Sodium Shadowy Path Blocks 8.0.0
+		studiouskeybinds: Studious Keybinds 1.0.3-beta.1
+		symbol-chat: Symbol Chat 26.3-1.4.3
+			reconfigure: Reconfigure 0.3.3
+		voicechat: Simple Voice Chat 2.6.27+26.3
+			voicechat_api: Simple Voice Chat API 2.6.27
+		voxy: Voxy 0.2.20-beta
+			org_apache_commons_commons-pool2: commons-pool2 2.12.0
+			org_lwjgl_lwjgl-lmdb: lwjgl-lmdb 3.4.1
+			org_lwjgl_lwjgl-lmdb_natives-linux: lwjgl-lmdb 3.4.1
+			org_lwjgl_lwjgl-lmdb_natives-windows: lwjgl-lmdb 3.4.1
+			org_lwjgl_lwjgl-zstd: lwjgl-zstd 3.4.1
+			org_lwjgl_lwjgl-zstd_natives-linux: lwjgl-zstd 3.4.1
+			org_lwjgl_lwjgl-zstd_natives-windows: lwjgl-zstd 3.4.1
+			org_lz4_lz4-java: lz4-java 1.8.0
+			org_rocksdb_rocksdbjni: rocksdbjni 10.2.1
+			org_tukaani_xz: xz 1.10
+			redis_clients_jedis: jedis 5.1.0
+		voxy-extra: Voxy Extra 0.3.0+26.3
+		voxyworldgenv3: Voxygen 3.0.0
+		xaeroworldmap: Xaero's World Map 1.47.2
+			xaerolib: XaeroLib 1.8.5
+		yet_another_config_lib_v3: YetAnotherConfigLib 3.9.7+26.3-fabric
+			com_twelvemonkeys_common_common-image: common-image 3.12.0
+			com_twelvemonkeys_common_common-io: common-io 3.12.0
+			com_twelvemonkeys_common_common-lang: common-lang 3.12.0
+			com_twelvemonkeys_imageio_imageio-core: imageio-core 3.12.0
+			com_twelvemonkeys_imageio_imageio-metadata: imageio-metadata 3.12.0
+			com_twelvemonkeys_imageio_imageio-webp: imageio-webp 3.12.0
+			org_quiltmc_parsers_gson: gson 0.2.1
+			org_quiltmc_parsers_json: json 0.2.1
+	Yumi MC Core: 1.1.3+26.2
+	Launched Version: 26.3
+	Launcher name: ElyPrismLauncher
+	Backend library: LWJGL version 3.4.3-snapshot
+	Window size: 1920x1080
+	Surface Info: FIFO, 1920 x 1080
+	SDL Platform: Windows
+	Graphics Device: GeForce GTX 770M/PCIe/SSE2
+	Graphics Backend: OpenGL
+	Graphics Vendor: NVIDIA Corporation
+	Graphics Drivers: 3.3.0 NVIDIA 388.73
+	Graphics Device Extensions: GL_ARB_multi_draw_indirect, GL_ARB_buffer_storage, GL_ARB_shader_draw_parameters, GL_ARB_base_instance, GL_KHR_debug, GL_ARB_draw_indirect, GL_ARB_clip_control, GL_ARB_vertex_attrib_binding, GL_ARB_direct_state_access, GL_EXT_texture_filter_anisotropic
+	Graphics Device Type: OTHER
+	Graphics Device Features: DeviceFeatures[wireframeFillMode=true, shaderDrawParameters=true, multiDrawDirectInterleaved=false, multiDrawDirectSeparate=true, multiDrawIndirect=true, drawIndirect=true, nonZeroFirstInstance=true, persistentMapping=true]
+	Backend failure message: VK_ERROR_INCOMPATIBLE_DRIVER: Error creating instance
+	Backend failure reason: vulkan_instance_creation_failed
+	Backend failure missing capabilities: 
+	GL debug messages: 
+	Is Modded: Definitely; Client brand changed to 'fabric'
+	Universe: 400921fb54442d18
+	Type: Client
+	Transparency: regular
+	Render Distance: 3/3 chunks
+	Narrator config: OFF
+	Narrator status: true
+	Resource Packs: vanilla, advancements_fullscreen, advancements_search, appleskin (incompatible), authme (incompatible), autoclicker, axiom, betterblockentities, betterf3, chat_heads, chatpatches, chesttracker, clickthrough (incompatible), clientsort, cloth-config, commandkeys, conditional-mixin, continuity, dynamiccrosshair, dynamiccrosshair-api, e4all, emi, emotecraft, entity_model_features (incompatible), entity_texture_features (incompatible), entityculling, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-language-kotlin, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, fadeless (incompatible), fastquit, female_gender_mod, figura, flashback, fog, forgeconfigapiport (incompatible), fzzy_config, gammautils, held-item-info, immediatelyfast, jackfredlib, jackfredlib-base, jackfredlib-colour, jackfredlib-extracommandsourcedata, jackfredlib-gps, jackfredlib-lying, jackfredlib-toasts, jade (incompatible), lambdynlights, lambdynlights_api, languagereload, lattice, legacyfreecam, libbamboo, lighty, litematica, lithium, malilib, midnightlib, modernfix (incompatible), modmenu, my_totem_doll (incompatible), ok_zoomer, org_apache_commons_commons-math3, particle_core, patpat (incompatible), placeholder-api, player_animation_library, pochatok, pride, puzzle, quick-pack, quickskin, reconfigure, reeses-sodium-options, resourcefulconfig, roughlyenoughitems, rprenames, scalablelux, scribble, searchables (incompatible), shouldersurfing, shulkerboxtooltip, smoothskies, sodium, sodium-extra, solid-bar, sounds (incompatible), spruceui, sspb, studiouskeybinds, symbol-chat, tapestry, tapestry_config, trender, voicechat, voxy, voxy-extra, voxyworldgenv3, whereisit, wrench_wrapper, wrench_wrapper_backend (incompatible), xaerolib (incompatible), xaeroworldmap (incompatible), yet_another_config_lib_v3 (incompatible), black_icons, chesttracker:darkmode_texture, file/EvenBetterEnchants_v3_1.21.5+.zip, file/Icons Fix.zip, file/Icons v.1.14.zip, file/NewGlowingOres-§6[Border]§r.zip (incompatible), file/SodiumTranslations.zip, file/Default-Dark-Mode-26.3-2026.9.0.zip
+	Sound Cache: 48816 bytes in 1 buffers
+	Current Language: en_us
+	Locale: en_RU
+	System encoding: Cp1251
+	File encoding: UTF-8
+	CPU: 8x Intel(R) Core(TM) i7-4700HQ CPU @ 2.40GHz
