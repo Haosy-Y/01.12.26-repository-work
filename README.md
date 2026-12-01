@@ -24,7 +24,7 @@
 ```
 01.12.26-repository-work/
 ├── README.md          # описание проекта
-├── folder1/
+├── report/
 │   └── lab1.txt       # тестовый файл в папке
 ├── reports/           # отчёты (PDF, DOCX)
 ├── screenshots/       # скриншоты интерфейса (PNG)
@@ -33,8 +33,8 @@
 ```
 
 ## Прототипы Figma
-- Макет 1: [ссылка на Figma]
-- Макет 2: [ссылка на Figma]
+- Макет 1: [[ссылка на Figma]](https://www.figma.com/board/89CbIzMLs7pmI9EfeqB7PI/FigJam-basics?t=gNXR3YlGvX5Jwp7W-0)
+- Макет 2: [[ссылка на Figma]](https://www.figma.com/design/vS6mVD8QNJ5ADfjw0lz6XW/Danylo-Tsaran-s-team-library?t=gNXR3YlGvX5Jwp7W-0)
 
 ## Скриншоты
 ![Скриншот 1](screenshots/screen1.png)
@@ -45,8 +45,8 @@
 - [Лабораторная работа 1 (DOCX)](reports/lab1.docx)
 
 ## Авторы / участники
-- Haosy-Y: [ФИО, группа]
-- [Коллега, если есть]
+- Haosy-Y: Danylo Tsaran P-2524R
+- Buburuzik: Stas P-2524R
 
 ## Контакты и обратная связь
 - Email: haosycorp@gmail.com
